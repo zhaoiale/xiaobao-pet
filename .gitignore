@@ -1,0 +1,13 @@
+node_modules/
+.webpack/
+.build/
+out/
+release/
+qa/*
+!qa/manual-checklist.md
+*.log
+.DS_Store
+Thumbs.db
+
+# large original AI renders kept locally, not in git (processed frames under src/assets and pet-packs are tracked)
+incoming-assets/

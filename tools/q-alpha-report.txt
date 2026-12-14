@@ -1,0 +1,2 @@
+﻿q-avatar-t.png {"w":2048,"h":2048,"format":"jpeg","hasAlpha":false,"opaquePct":"0.0","transparentPct":"0.0"}
+q-body-t.png {"w":2048,"h":2048,"format":"jpeg","hasAlpha":false,"opaquePct":"0.0","transparentPct":"0.0"}

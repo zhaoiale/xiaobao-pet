@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; img-src 'self' file: data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>切换宠物</title>
+    <link rel="stylesheet" href="./switcher.css" />
+  </head>
+  <body>
+    <header class="titlebar">
+      <div class="title">我的宠物</div>
+      <button id="close-btn" class="icon-btn" title="关闭">×</button>
+    </header>
+
+    <main>
+      <p class="hint">点一张卡片，切换成对应的小狗。切换时桌宠会重启一下，位置和设置不变。</p>
+      <section id="grid" class="grid">
+        <div class="loading">正在读取宠物包…</div>
+      </section>
+
+      <div class="footer">
+        <button id="open-folder-btn" class="ghost-btn">打开宠物包文件夹</button>
+        <button id="import-btn" class="ghost-btn">导入宠物包</button>
+      </div>
+      <p id="msg" class="msg" role="status"></p>
+    </main>
+
+    <script src="./switcher.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "schema": "pet-pack/v1",
+  "id": "pangbaobao",
+  "name": "胖宝宝",
+  "breed": "圆胖黑棕藏獒",
+  "persona": "圆滚蓬松、嘴短脸憨，呆萌温顺的胖宝宝。",
+  "version": "1.0.0",
+  "canvas": 512,
+  "anchorY": 0.9531,
+  "poster": "poster.png",
+  "tray": "tray.png",
+  "theme": {
+    "bubbleBorder": "#9a7756"
+  },
+  "tapLines": [
+    "嘿嘿",
+    "再摸一下嘛",
+    "我不胖，是毛蓬",
+    "有点饿了…",
+    "抱抱~",
+    "我圆但我灵活"
+  ],
+  "states": {
+    "idle": {
+      "frameDurationMs": 190,
+      "loop": true,
+      "frames": [
+        "frames/idle-01.png",
+        "frames/idle-02.png",
+        "frames/idle-03.png",
+        "frames/idle-04.png"
+      ]
+    }
+  }
+}
