@@ -325,6 +325,31 @@ function applyPetSettings(): void {
   petWindow.setIgnoreMouseEvents(settings.clickThrough, { forward: true });
 }
 
+// 外部宠物包首次出现时停靠在所在显示器工作区右下角，避免居中被其他最大化窗口盖住。
+function placeExternalPetAtCorner(): void {
+  if (!petWindow || petWindow.isDestroyed()) return;
+  const size = petSize();
+  const workArea = screen.getDisplayMatching(petWindow.getBounds()).workArea;
+  const margin = 16;
+  const x = workArea.x + workArea.width - size - margin;
+  const y = workArea.y + workArea.height - size - margin;
+  petWindow.setBounds({ x: Math.round(x), y: Math.round(y), width: size, height: size }, false);
+}
+
+// Windows 上透明分层窗偶发首帧不合成（窗口在、可命中但画面空白）。
+// 启动后做一次 1px 尺寸抖动再归位，强制渲染表面重建。
+function nudgeExternalPetPresentation(): void {
+  if (!activePack || !petWindow || petWindow.isDestroyed()) return;
+  const size = petSize();
+  const bounds = petWindow.getBounds();
+  petWindow.setBounds({ x: bounds.x, y: bounds.y, width: size, height: size + 1 }, false);
+  setTimeout(() => {
+    if (!petWindow || petWindow.isDestroyed()) return;
+    placeExternalPetAtCorner();
+    if (settings.alwaysOnTop) petWindow.moveTop();
+  }, 90);
+}
+
 function positionAbovePet(window: BrowserWindow): void {
   if (!petWindow) return;
   const petBounds = petWindow.getBounds();
@@ -357,9 +382,12 @@ function createWindows(): void {
   }
   petWindow.once('ready-to-show', () => {
     applyPetSettings();
-    petWindow?.center();
+    if (activePack) placeExternalPetAtCorner();
+    else petWindow?.center();
     if (e2eMode) petWindow?.showInactive();
     else petWindow?.show();
+    if (activePack && settings.alwaysOnTop) petWindow?.moveTop();
+    if (activePack) setTimeout(nudgeExternalPetPresentation, 260);
     runtimeWindowReady = Boolean(petWindow?.isVisible());
     void commitRuntimeReady().catch((error) => fatalExit('runtime-ready-failed', error));
   });

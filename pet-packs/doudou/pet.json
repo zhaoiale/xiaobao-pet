@@ -4,7 +4,7 @@
   "name": "豆豆",
   "breed": "河曲藏獒",
   "persona": "眉眼两颗小豆点，温顺乖巧、慵懒内敛，爱散步的嫡长女。",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "canvas": 512,
   "anchorY": 0.9531,
   "poster": "poster.png",
@@ -29,6 +29,16 @@
         "frames/idle-02.png",
         "frames/idle-03.png",
         "frames/idle-04.png"
+      ]
+    },
+    "tap": {
+      "frameDurationMs": 150,
+      "loop": true,
+      "frames": [
+        "frames/tap-01.png",
+        "frames/tap-02.png",
+        "frames/tap-03.png",
+        "frames/tap-04.png"
       ]
     }
   }

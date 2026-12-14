@@ -4,7 +4,7 @@
   "name": "黄黄",
   "breed": "高加索猎狼犬",
   "persona": "高瘦长腿的门头沟网红，平时省电爱躺，偶尔嘤嘤叫的哨子精。",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "canvas": 512,
   "anchorY": 0.9531,
   "poster": "poster.png",
@@ -29,6 +29,26 @@
         "frames/idle-02.png",
         "frames/idle-03.png",
         "frames/idle-04.png"
+      ]
+    },
+    "tap": {
+      "frameDurationMs": 150,
+      "loop": true,
+      "frames": [
+        "frames/tap-01.png",
+        "frames/tap-02.png",
+        "frames/tap-03.png",
+        "frames/tap-04.png"
+      ]
+    },
+    "sleep": {
+      "frameDurationMs": 340,
+      "loop": true,
+      "frames": [
+        "frames/sleep-01.png",
+        "frames/sleep-02.png",
+        "frames/sleep-03.png",
+        "frames/sleep-04.png"
       ]
     }
   }

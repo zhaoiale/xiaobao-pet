@@ -7,6 +7,9 @@
   var idle = states.idle || { frames: [cfg.poster || ""], frameDurationMs: 180, loop: true };
   if (!idle.frames || !idle.frames.length) idle.frames = [cfg.poster || ""];
 
+  // 多久没互动后自动进入睡觉状态（仅当宠物包提供 sleep 状态时生效）
+  var SLEEP_AFTER_MS = typeof cfg.sleepAfterMs === "number" ? cfg.sleepAfterMs : 45000;
+
   var stage = document.getElementById("stage");
   var petEl = document.getElementById("pet");
   var img = document.getElementById("pet-frame");
@@ -21,6 +24,7 @@
   var lastTick = 0;
   var rafId = 0;
   var bubbleTimer = 0;
+  var sleepTimer = 0;
 
   function currentState() {
     return states[stateName] || idle;
@@ -46,8 +50,26 @@
     rafId = window.requestAnimationFrame(loop);
   }
 
+  function clearSleepTimer() {
+    if (sleepTimer) {
+      window.clearTimeout(sleepTimer);
+      sleepTimer = 0;
+    }
+  }
+
+  // 闲置一段时间后自动睡觉；任何点击/拖拽/状态播放结束回到 idle 时重新计时
+  function scheduleSleep() {
+    clearSleepTimer();
+    if (!states.sleep || SLEEP_AFTER_MS <= 0) return;
+    sleepTimer = window.setTimeout(function () {
+      sleepTimer = 0;
+      if (stateName === "idle") setState("sleep");
+    }, SLEEP_AFTER_MS);
+  }
+
   function setState(next, holdMs) {
     if (!states[next]) return;
+    clearSleepTimer();
     stateName = next;
     frameIndex = 0;
     lastTick = 0;
@@ -55,11 +77,11 @@
     if (holdMs && holdMs > 0) {
       window.setTimeout(function () {
         if (stateName === next) {
-          stateName = "idle";
-          frameIndex = 0;
-          renderFrame();
+          setState("idle");
         }
       }, holdMs);
+    } else if (next !== "sleep") {
+      scheduleSleep();
     }
   }
 
@@ -91,7 +113,17 @@
     pop();
     var line = tapLines[Math.floor(Math.random() * tapLines.length)];
     showBubble(line);
-    if (states.tap) setState("tap", Math.max(900, (states.tap.frames.length || 1) * (states.tap.frameDurationMs || 160)));
+
+    var wasSleeping = stateName === "sleep";
+    if (states.tap) {
+      var hold = Math.max(900, (states.tap.frames.length || 1) * (states.tap.frameDurationMs || 160));
+      setState("tap", hold);
+    } else if (wasSleeping) {
+      // 没有专门 tap 动作时，点醒后回到待机
+      setState("idle");
+    } else {
+      scheduleSleep();
+    }
   }
 
   // ===== 拖拽（位移由主进程根据全局光标完成）=====
@@ -109,6 +141,9 @@
     moved = false;
     downX = e.clientX;
     downY = e.clientY;
+    clearSleepTimer();
+    // 睡着时被抓起，先醒过来
+    if (stateName === "sleep") setState("idle");
     try { petEl.setPointerCapture(e.pointerId); } catch (_) {}
     var a = api();
     if (a && a.window) a.window.beginDrag();
@@ -126,9 +161,11 @@
   function endDrag() {
     if (!dragging) return;
     dragging = false;
+    var wasClick = !moved;
     var a = api();
     if (a && a.window) a.window.endDrag();
-    if (!moved) onTap();
+    if (wasClick) onTap();
+    else scheduleSleep();
   }
   window.addEventListener("pointerup", endDrag);
   window.addEventListener("pointercancel", endDrag);
@@ -149,6 +186,7 @@
   // ===== 启动动画并向主进程报到（role=pet）=====
   renderFrame();
   rafId = window.requestAnimationFrame(loop);
+  scheduleSleep();
 
   function reportReady() {
     var a = api();

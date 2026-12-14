@@ -5,7 +5,7 @@
   "criticalFileHashes": {
     "forge.config.js": "8730b904dca6909e635b353c439b2da7ceadaae9683d302a1cc17be1e76ead83",
     "webpack.renderer.config.js": "f0cbfe9f4f805126d0dd854b4024df83b2d08c2d67145ecae6bc29e5268ddda1",
-    "src/main.ts": "8b7913a6198397549dd6a9ddbc6fff7f777cb788031a7d048f12d90140f0f38d",
+    "src/main.ts": "f3b1862acad833dbb5b1407e7dde6874107afb3dcb1252364743dd2540689527",
     "src/preload.ts": "fafdfeb8027a00005d56c188a5ac5372e086480c84075f897aa0e6932336845a",
     "src/main/data-validation.ts": "e0b34daf6de63807fdc62b8e0ea2b506fa0d9b20b2b33d381b98e2898ef30e47",
     "src/renderer/pet/state-machine.ts": "58671e339098396126a82195e7a3f0a24dd67135cf7c7ebec111fd5212d17b8e",
@@ -33,5 +33,5 @@
     "tools/qa-experience.mjs": "580d5f83aa4dac97cc568b3b340407f7cef426875be03f3dde596c4021a11300"
   },
   "customizedFor": "xiaobao-v2",
-  "customizedAt": "2026-12-14T14:02:40.037Z"
+  "customizedAt": "2026-12-14T14:50:09.515Z"
 }

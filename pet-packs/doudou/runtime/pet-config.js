@@ -14,6 +14,7 @@ window.__PET_CONFIG__ = {
     "让我再躺一会儿嘛",
     "爪爪刚沾了泥"
   ],
+  "sleepAfterMs": 45000,
   "states": {
     "idle": {
       "frameDurationMs": 190,
@@ -23,6 +24,16 @@ window.__PET_CONFIG__ = {
         "../frames/idle-02.png",
         "../frames/idle-03.png",
         "../frames/idle-04.png"
+      ]
+    },
+    "tap": {
+      "frameDurationMs": 150,
+      "loop": true,
+      "frames": [
+        "../frames/tap-01.png",
+        "../frames/tap-02.png",
+        "../frames/tap-03.png",
+        "../frames/tap-04.png"
       ]
     }
   }
